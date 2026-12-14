@@ -1,0 +1,194 @@
+
+import java.util.Scanner;
+
+class Distance {
+    int feet, inches;
+
+    // Constructor
+    Distance(int f, int i) {
+        feet = f;
+        inches = i;
+
+        feet = feet + inches / 12;
+        inches = inches % 12;
+    }
+
+    // Addition method
+    Distance add(Distance obj) {
+        return new Distance(
+            feet + obj.feet,
+            inches + obj.inches
+        );
+    }
+
+    // Comparison method
+    void compare(Distance obj) {
+        int d1 = feet * 12 + inches;
+        int d2 = obj.feet * 12 + obj.inches;
+
+        if (d1 > d2)
+            System.out.println("First distance is longer.");
+        else if (d1 < d2)
+            System.out.println("Second distance is longer.");
+        else
+            System.out.println("Both distances are equal.");
+    }
+
+    // Display method
+    void display() {
+        System.out.println(feet + " feet " + inches + " inches");
+    }
+}
+
+public class Main {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // First distance input
+        System.out.println("Enter first distance:");
+        System.out.print("Enter feet: ");
+        int f1 = sc.nextInt();
+
+        System.out.print("Enter inches: ");
+        int i1 = sc.nextInt();
+
+        // Second distance input
+        System.out.println("Enter second distance:");
+        System.out.print("Enter feet: ");
+        int f2 = sc.nextInt();
+
+        System.out.print("Enter inches: ");
+        int i2 = sc.nextInt();
+
+        // Create objects
+        Distance d1 = new Distance(f1, i1);
+        Distance d2 = new Distance(f2, i2);
+
+        // Addition
+        Distance d3 = d1.add(d2);
+
+        System.out.println("\nFirst Distance:");
+        d1.display();
+
+        System.out.println("Second Distance:");
+        d2.display();
+
+        System.out.println("Addition of Distances:");
+        d3.display();
+
+        // Comparison
+        System.out.println("Comparison of Distances:");
+        d1.compare(d2);
+
+        sc.close();
+    }
+}
+
+
+
+Output:
+
+import java.util.Scanner;
+
+class Distance {
+    int feet, inches;
+
+    // Constructor
+    Distance(int f, int i) {
+        feet = f;
+        inches = i;
+
+        feet = feet + inches / 12;
+        inches = inches % 12;
+    }
+
+    // Addition method
+    Distance add(Distance obj) {
+        return new Distance(
+            feet + obj.feet,
+            inches + obj.inches
+        );
+    }
+
+    // Comparison method
+    void compare(Distance obj) {
+        int d1 = feet * 12 + inches;
+        int d2 = obj.feet * 12 + obj.inches;
+
+        if (d1 > d2)
+            System.out.println("First distance is longer.");
+        else if (d1 < d2)
+            System.out.println("Second distance is longer.");
+        else
+            System.out.println("Both distances are equal.");
+    }
+
+    // Display method
+    void display() {
+        System.out.println(feet + " feet " + inches + " inches");
+    }
+}
+
+public class Main {
+    public static void main(String args[]) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // First distance input
+        System.out.println("Enter first distance:");
+        System.out.print("Enter feet: ");
+        int f1 = sc.nextInt();
+
+        System.out.print("Enter inches: ");
+        int i1 = sc.nextInt();
+
+        // Second distance input
+        System.out.println("Enter second distance:");
+        System.out.print("Enter feet: ");
+        int f2 = sc.nextInt();
+
+        System.out.print("Enter inches: ");
+        int i2 = sc.nextInt();
+
+        // Create objects
+        Distance d1 = new Distance(f1, i1);
+        Distance d2 = new Distance(f2, i2);
+
+        // Addition
+        Distance d3 = d1.add(d2);
+
+        System.out.println("\nFirst Distance:");
+        d1.display();
+
+        System.out.println("Second Distance:");
+        d2.display();
+
+        System.out.println("Addition of Distances:");
+        d3.display();
+
+        // Comparison
+        System.out.println("Comparison of Distances:");
+        d1.compare(d2);
+
+        sc.close();
+    }
+}
+
+
+Output:
+Enter first distance:
+Enter feet: 5
+Enter inches: 6
+Enter second distance:
+Enter feet: 3
+Enter inches: 7
+
+First Distance:
+5 feet 6 inches
+Second Distance:
+3 feet 7 inches
+Addition of Distances:
+9 feet 1 inches
+Comparison of Distances:
+First distance is longer.
